@@ -2,6 +2,10 @@
 
 <!-- mcp-name: io.github.Arashomranpour/selfharden -->
 
+[![CI](https://github.com/Arashomranpour/selfharden/actions/workflows/ci.yml/badge.svg)](https://github.com/Arashomranpour/selfharden/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/selfharden?cacheSeconds=3600&label=pypi)](https://pypi.org/project/selfharden/)
+[![Python](https://img.shields.io/pypi/pyversions/selfharden?cacheSeconds=3600&label=python)](https://pypi.org/project/selfharden/)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.Arashomranpour%2Fselfharden-blue)](https://registry.modelcontextprotocol.io/?q=io.github.Arashomranpour/selfharden)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Turn an AI agent failure into a policy rule that is mathematically proved to stop it.**
@@ -112,6 +116,8 @@ Fields and operators are those of AgentGuard conditions (`<=`, `<`, `>=`, `>`, `
 "Rule guessed" stops some healthy calls because it only allows what it has seen, such as refunds up to the largest healthy one. These are synthetic cases with one hole each, not real incidents. Reproduce with `python benchmarks/planted_holes.py`.
 
 ## MCP server
+
+Listed in the [MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.Arashomranpour/selfharden) as `io.github.Arashomranpour/selfharden`.
 
 ```json
 {
