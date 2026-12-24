@@ -143,6 +143,15 @@ Regular expressions with `\d`, `\w`, lookaheads or flags are not modelled in det
 
 Research has explored synthesising agent guardrails from failures, for example [this paper](https://arxiv.org/html/2608.27990). selfharden is a small tool for one policy format.
 
+## Related tools
+
+More open-source MCP servers for reliable AI agents:
+
+- [AgentTrace](https://github.com/Arashomranpour/AgentTrace) records what an agent did: LLM calls, tools, errors, latency and tokens.
+- [agentshrink](https://github.com/Arashomranpour/agentshrink) reduces a failing run to the few steps that cause the failure.
+- [AgentGuard](https://github.com/Arashomranpour/AgentGuard) allows, denies or asks a human for every tool call.
+- [VerifierMCP](https://github.com/Arashomranpour/Verifier_MCP) lets a model check its math, code, SQL, JSON and regex.
+
 ## Development
 
 ```bash
