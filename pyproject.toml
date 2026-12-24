@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "selfharden"
+version = "0.1.0"
+description = "Turn an AI agent failure into a policy rule that is mathematically proved to stop it."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Alex Omra" }]
+keywords = ["ai-agents", "security", "formal-verification", "z3", "policy", "guardrails", "llm", "mcp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Testing",
+  "Typing :: Typed",
+]
+# agentguard-policy is pinned to one minor version: the proofs model its exact semantics.
+dependencies = ["agentguard-policy>=0.1,<0.2", "mcp>=1.9,<2", "tomlkit>=0.13", "z3-solver>=5.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11", "hypothesis>=6", "agenttrace-mcp>=0.1.2"]
+
+[project.scripts]
+selfharden = "selfharden.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Arashomranpour/selfharden"
+Repository = "https://github.com/Arashomranpour/selfharden"
+Issues = "https://github.com/Arashomranpour/selfharden/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/selfharden"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src"]
+check_untyped_defs = true
+
+[[tool.mypy.overrides]]
+module = ["z3.*"]
+ignore_missing_imports = true

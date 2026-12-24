@@ -1,0 +1,14 @@
+# What our support agent may do.
+version = 1
+name = "support-agent"
+default = "deny"
+
+[[rules]]
+id = "look-things-up"
+effect = "allow"
+actions = ["search_docs", "get_order", "ask_manager"]
+
+[[rules]]
+id = "refunds"  # the prompt says "never over 100 EUR", but nothing enforces it
+effect = "allow"
+actions = ["issue_refund"]
